@@ -42,7 +42,7 @@
     }
     requestAnimationFrame(step);
   }
-  var counters = document.querySelectorAll(".count");
+  var counters = document.querySelectorAll(".count[data-count]");
   if ("IntersectionObserver" in window) {
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
