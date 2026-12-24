@@ -190,3 +190,48 @@
   }
   draw();
 })();
+
+/* Black hole video: only first 46 seconds, fade restart */
+(function () {
+  var frame = document.getElementById("bhVideo");
+  if (!frame) return;
+  var wrap = frame.closest(".bh-video");
+  var LIMIT = 46, restarting = false;
+  function startPlayer() {
+    if (!window.YT || !YT.Player) return;
+    var player = new YT.Player("bhVideo", {
+      events: {
+        onReady: function (e) { e.target.mute(); e.target.seekTo(0, true); e.target.playVideo(); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED && !restarting) restart();
+        }
+      }
+    });
+    function restart() {
+      if (restarting) return;
+      restarting = true;
+      if (wrap) wrap.classList.add("fading");
+      setTimeout(function () {
+        try { player.seekTo(0, true); player.playVideo(); } catch (err) {}
+        setTimeout(function () {
+          if (wrap) wrap.classList.remove("fading");
+          restarting = false;
+        }, 450);
+      }, 1100);
+    }
+    setInterval(function () {
+      try {
+        var t = player.getCurrentTime && player.getCurrentTime();
+        if (typeof t === "number" && t >= LIMIT) restart();
+      } catch (err) {}
+    }, 250);
+  }
+  if (window.YT && YT.Player) startPlayer();
+  else {
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (prev) prev(); startPlayer(); };
+    var tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+})();
