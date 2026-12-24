@@ -196,12 +196,12 @@
   var frame = document.getElementById("bhVideo");
   if (!frame) return;
   var wrap = frame.closest(".bh-video");
-  var LIMIT = 46, restarting = false;
+  var LIMIT = 46, START = 2, restarting = false;
   function startPlayer() {
     if (!window.YT || !YT.Player) return;
     var player = new YT.Player("bhVideo", {
       events: {
-        onReady: function (e) { e.target.mute(); e.target.seekTo(0, true); e.target.playVideo(); },
+        onReady: function (e) { e.target.mute(); e.target.seekTo(START, true); e.target.playVideo(); },
         onStateChange: function (e) {
           if (e.data === YT.PlayerState.ENDED && !restarting) restart();
         }
@@ -212,7 +212,7 @@
       restarting = true;
       if (wrap) wrap.classList.add("fading");
       setTimeout(function () {
-        try { player.seekTo(0, true); player.playVideo(); } catch (err) {}
+        try { player.seekTo(START, true); player.playVideo(); } catch (err) {}
         setTimeout(function () {
           if (wrap) wrap.classList.remove("fading");
           restarting = false;
