@@ -252,3 +252,11 @@ a.row:hover h3{color:var(--aqua)}
 .contact-inner{max-height:92svh;overflow:auto}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 .card:hover{border-color:var(--aqua)}
+
+/* Dark gradient on round elements for text readability */
+.disc.orange,.disc.aqua{background:radial-gradient(circle at 32% 30%,#4fa8ad 0%,#256e73 46%,#0d3d41 78%,#072a2d 100%)}
+.disc.yellow{background:radial-gradient(circle at 32% 30%,#67b8bc 0%,#2f7d82 48%,#11474b 80%,#082f32 100%)}
+.disc.blue{background:radial-gradient(circle at 32% 30%,#3d9298 0%,#1d5f64 48%,#0b363a 80%,#062527 100%)}
+.contact-inner .disc{background:radial-gradient(circle at 32% 30%,#4fa8ad 0%,#256e73 46%,#0d3d41 78%,#072a2d 100%)}
+.scene h1,.scene h2{text-shadow:0 2px 28px rgba(3,18,18,.45)}
+.scene .lede{text-shadow:0 1px 14px rgba(3,18,18,.55)}
