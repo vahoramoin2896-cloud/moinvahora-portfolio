@@ -504,3 +504,15 @@ footer::before{display:none}
 .disc.yellow{background:radial-gradient(circle at 42% 38%,#67b8bc 0%,#478f94 55%,#357f85 100%)}
 .disc.blue{background:radial-gradient(circle at 42% 38%,#3d9298 0%,#2c747a 55%,#1d5f64 100%)}
 .contact-inner .disc{background:radial-gradient(circle at 42% 38%,#4fa8ad 0%,#357f85 55%,#256e73 100%)}
+
+/* Contact sheet: lines and CSS black hole removed, vertical video background */
+.contact-inner{background:#041414}
+.contact-inner::before,.contact-inner::after{display:none!important}
+.blackhole.small{display:none!important}
+.contact-video{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#020d0d}
+.contact-video iframe{position:absolute;left:50%;top:50%;width:170svh;height:95.6svh;max-width:none;border:0;
+  transform:translate(-50%,-50%) rotate(90deg) scale(1.05);opacity:.8;transition:opacity .9s ease}
+.contact-video.fading iframe{opacity:0}
+.contact-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,20,.62),rgba(4,20,20,.38) 45%,rgba(4,20,20,.78)),
+  linear-gradient(90deg,rgba(4,20,20,.66),rgba(4,20,20,.22) 70%)}
+.contact-inner>*:not(.contact-video){position:relative;z-index:2}

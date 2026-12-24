@@ -235,3 +235,49 @@
     document.head.appendChild(tag);
   }
 })();
+
+/* Contact video: vertical loop, restart 1s before end with fade, never stops */
+(function () {
+  var frame = document.getElementById("contactVideo");
+  if (!frame) return;
+  var wrap = frame.closest(".contact-video");
+  var restarting = false;
+  function startPlayer() {
+    if (!window.YT || !YT.Player) return;
+    var player = new YT.Player("contactVideo", {
+      events: {
+        onReady: function (e) { e.target.mute(); e.target.playVideo(); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) restart();
+          if (e.data === YT.PlayerState.PAUSED && !restarting) {
+            setTimeout(function () { try { player.playVideo(); } catch (err) {} }, 300);
+          }
+        }
+      }
+    });
+    function restart() {
+      if (restarting) return;
+      restarting = true;
+      if (wrap) wrap.classList.add("fading");
+      setTimeout(function () {
+        try { player.seekTo(0, true); player.playVideo(); } catch (err) {}
+        setTimeout(function () {
+          if (wrap) wrap.classList.remove("fading");
+          restarting = false;
+        }, 400);
+      }, 900);
+    }
+    setInterval(function () {
+      try {
+        var d = player.getDuration && player.getDuration();
+        var t = player.getCurrentTime && player.getCurrentTime();
+        if (d > 2 && typeof t === "number" && t >= d - 1) restart();
+      } catch (err) {}
+    }, 200);
+  }
+  function waitYT() {
+    if (window.YT && YT.Player) startPlayer();
+    else setTimeout(waitYT, 400);
+  }
+  waitYT();
+})();
