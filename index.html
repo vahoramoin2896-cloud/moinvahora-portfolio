@@ -5,100 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Moin Vahora · Creative Lead, Ahmedabad</title>
 <meta name="description" content="Moin Vahora — Creative Lead for video and brand storytelling. 10+ years across broadcast, tech, Education and Immigration, tourism, film and live events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#top">Moin Vahora</a>
+<div class="progress" id="progress"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Moin<span>Vahora</span></a>
   <nav>
     <a href="#work">Work</a>
+    <a href="#systems">Systems</a>
     <a href="#journey">Journey</a>
     <a href="#brands">Brands</a>
-    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Contact</a>
   </nav>
 </header>
 
 <main id="top">
+  <!-- HERO -->
   <section class="hero">
-    <p class="eyebrow">Editor · Creative Lead · Ahmedabad</p>
-    <h1>He doesn't specialise.<br><span>That's the point.</span></h1>
-    <p class="lede">10+ years. One discipline: make it land. The brief, the frame, the cut — whatever it takes.</p>
-    <div class="actions">
-      <a class="btn primary" href="#work">See the work</a>
-      <a class="btn" href="https://www.linkedin.com/in/moin-vahora-2ba727120/" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Editor · Creative Lead · Ahmedabad</p>
+      <h1 class="reveal">He doesn't specialise.<br><em>That's the point.</em></h1>
+      <p class="lede reveal">10+ years. One discipline: <strong>make it land.</strong> The brief, the frame, the cut — whatever it takes.</p>
+      <p class="rotator reveal">Now building <span id="rotator">product films</span><span class="caret"></span></p>
+      <div class="actions reveal">
+        <a class="btn primary magnetic" href="#work">See the work ↓</a>
+        <a class="btn magnetic" href="https://www.linkedin.com/in/moin-vahora-2ba727120/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn magnetic" href="https://github.com/vahoramoin2896-cloud" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="stats reveal">
+        <li class="tilt"><strong><span class="count" data-count="10">0</span>+</strong><span>years</span></li>
+        <li class="tilt"><strong><span class="count" data-count="400">0</span>+</strong><span>freelance projects</span></li>
+        <li class="tilt"><strong><span class="count" data-count="3">0</span></strong><span>brands built from scratch</span></li>
+        <li class="tilt"><strong>IMDb</strong><span>credited editor</span></li>
+      </ul>
     </div>
-    <ul class="stats">
-      <li><strong>10+</strong><span>years</span></li>
-      <li><strong>400+</strong><span>freelance projects</span></li>
-      <li><strong>3</strong><span>brands built from scratch</span></li>
-      <li><strong>IMDb</strong><span>credited editor</span></li>
-    </ul>
+    <div class="hero-visual reveal">
+      <div class="portrait-card tilt" id="portraitCard">
+        <img src="https://moinvahora.vercel.app/images/portrait.jpg" alt="Portrait of Moin Vahora" loading="eager">
+        <div class="portrait-caption">
+          <strong>Moin Vahora</strong>
+          <span>Ahmedabad → Australia · ≈10,100 km</span>
+        </div>
+        <div class="badge-float badge-1">🎬 Chief Editor · Iktara</div>
+        <div class="badge-float badge-2">⭐ Creative Head · Rafinaama</div>
+      </div>
+    </div>
   </section>
 
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Mantra Softech</span><span>✦</span><span>Rafinaama</span><span>✦</span><span>Iktara</span><span>✦</span><span>The Mr. D Show</span><span>✦</span><span>Hellaro</span><span>✦</span><span>Gujarat Tourism</span><span>✦</span><span>BMW</span><span>✦</span><span>Rangtaali</span><span>✦</span><span>Arham Gifting</span><span>✦</span><span>Rayah Media</span><span>✦</span><span>Aussizz Group</span><span>✦</span><span>Victory Group</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
   <section class="section" id="work">
-    <p class="eyebrow">Selected work</p>
-    <h2>Same eye. Completely different rooms.</h2>
-    <div class="grid">
-      <article><p class="tag">2025 · Product &amp; kiosk</p><h3>Mitrac C7</h3><p>A kiosk product film for Mantra Softech, shot and animated so the hardware reads as premium.</p></article>
-      <article><p class="tag">2025 · Sufi stage</p><h3>Rafinaama</h3><p>Creative Head. 50+ artists, one night — a concert for the centenary of Mohd Rafi.</p></article>
-      <article><p class="tag">2025 · Tech &amp; product</p><h3>MFS210</h3><p>India's first FAP 20 fingerprint scanner. Motion graphics, tight edit, premium feel.</p></article>
-      <article><p class="tag">Chief Editor · 30 episodes</p><h3>The Mr. D Show Season 2</h3><p>All 30 episodes for ShemarooMe. Credited editor on IMDb.</p></article>
-      <article><p class="tag">2019 · Documentary</p><h3>Hellaro</h3><p>The National Award-winning Gujarati film. He was there for the documentary.</p></article>
-      <article><p class="tag">Tourism</p><h3>Gujarat Tourism</h3><p>Gujarat Ki Kahaniya, AIIM, Madhavpur Melo, Vibrant Gujarat — and the Ekta Nagar (Narmada) film.</p></article>
+    <p class="eyebrow reveal">Selected work</p>
+    <h2 class="reveal">Same eye. <em>Completely different rooms.</em></h2>
+    <div class="filters reveal" role="tablist" aria-label="Filter work">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="product">Product &amp; Tech</button>
+      <button class="filter" data-filter="stage">Stage &amp; Screen</button>
+      <button class="filter" data-filter="brand">Brands</button>
+      <button class="filter" data-filter="tourism">Tourism</button>
+    </div>
+    <div class="grid" id="workGrid">
+      <article class="card tilt reveal" data-cat="product"><p class="tag">2025 · Product &amp; kiosk</p><h3>Mitrac C7</h3><p>A kiosk product film for Mantra Softech, shot and animated so the hardware reads as premium.</p><span class="card-num">01</span></article>
+      <article class="card tilt reveal" data-cat="stage"><p class="tag">2025 · Sufi stage</p><h3>Rafinaama</h3><p>Creative Head. 50+ artists, one night — a concert for the centenary of Mohd Rafi.</p><span class="card-num">02</span></article>
+      <article class="card tilt reveal" data-cat="product"><p class="tag">2025 · Tech &amp; product</p><h3>MFS210</h3><p>India's first FAP 20 fingerprint scanner. Motion graphics, tight edit, premium feel.</p><span class="card-num">03</span></article>
+      <article class="card tilt reveal" data-cat="stage"><p class="tag">Chief Editor · 30 episodes</p><h3>The Mr. D Show Season 2</h3><p>All 30 episodes for ShemarooMe. Credited editor on IMDb.</p><img class="card-img" src="https://moinvahora.vercel.app/images/dr-d-show-poster.webp" alt="The Mr. D Show poster" loading="lazy"><span class="card-num">04</span></article>
+      <article class="card tilt reveal" data-cat="stage"><p class="tag">2019 · Documentary</p><h3>Hellaro</h3><p>The National Award-winning Gujarati film. A garba a village forbade — he was there for the documentary.</p><span class="card-num">05</span></article>
+      <article class="card tilt reveal" data-cat="tourism"><p class="tag">Tourism</p><h3>Gujarat Tourism</h3><p>Gujarat Ki Kahaniya, AIIM, Madhavpur Melo, Vibrant Gujarat — and the Ekta Nagar (Narmada) film.</p><span class="card-num">06</span></article>
+      <article class="card tilt reveal" data-cat="brand"><p class="tag">Brand built from scratch</p><h3>Arham Gifting</h3><p>Premium corporate gifting brand — 90-day content engine and a 710-creative catalog system.</p><span class="card-num">07</span></article>
+      <article class="card tilt reveal" data-cat="brand"><p class="tag">Australia · 3 years</p><h3>Rangtaali</h3><p>Posters and reels for Australia's Gujarati garba event, three years running.</p><span class="card-num">08</span></article>
+      <article class="card tilt reveal" data-cat="brand"><p class="tag">Agency</p><h3>Rayah Media</h3><p>My social media marketing agency. Turning clicks into connections — one sector at a time.</p><span class="card-num">09</span></article>
     </div>
   </section>
 
+  <!-- SYSTEMS -->
+  <section class="section" id="systems">
+    <p class="eyebrow reveal">Creative systems</p>
+    <h2 class="reveal">Not just posts. <em>Systems.</em></h2>
+    <p class="lede reveal">Each system is documented as a case study on GitHub — problem, process, result.</p>
+    <div class="systems">
+      <a class="system tilt reveal" href="https://github.com/vahoramoin2896-cloud/mantra-252-creative-system" target="_blank" rel="noopener"><strong>252</strong><h3>Mantra Creative System</h3><p>Product × industry creatives, exact product, layered editable files.</p><span>Read case study →</span></a>
+      <a class="system tilt reveal" href="https://github.com/vahoramoin2896-cloud/arham-gifting-content-system" target="_blank" rel="noopener"><strong>710</strong><h3>Arham Catalog System</h3><p>One creative per catalog product, premium positioning, sample-first scale.</p><span>Read case study →</span></a>
+      <a class="system tilt reveal" href="https://github.com/vahoramoin2896-cloud/rayah-media-sector-series" target="_blank" rel="noopener"><strong>16</strong><h3>Rayah Sector Series</h3><p>One agency, 16 industries, 16 visual languages.</p><span>Read case study →</span></a>
+      <a class="system tilt reveal" href="https://github.com/vahoramoin2896-cloud/rangtaali-australia-events" target="_blank" rel="noopener"><strong>3 yrs</strong><h3>Rangtaali &amp; Australia</h3><p>Diaspora brands and events, Ahmedabad → Australia.</p><span>Read case study →</span></a>
+      <a class="system tilt reveal" href="https://github.com/vahoramoin2896-cloud/stage-and-screen" target="_blank" rel="noopener"><strong>50+</strong><h3>Stage &amp; Screen</h3><p>Iktara, Rafinaama, The Mr. D Show, Hellaro.</p><span>Read case study →</span></a>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
   <section class="section" id="journey">
-    <p class="eyebrow">Journey</p>
-    <h2>Two tracks, kept apart.</h2>
-    <div class="tracks">
-      <div>
-        <h3>Track 01 · The job</h3>
-        <ul class="list">
-          <li><strong>Mantra Softech</strong> — Creative Associate, Jun 2024–present. Product films, launches and SaaS storytelling.</li>
-          <li><strong>Aussizz Group → Konze India</strong> — Education and Immigration brand content, Feb 2021–May 2024.</li>
-          <li><strong>GTPL Hathway &amp; Gujarat Samachar</strong> — broadcast and the news desk, 2016–2021.</li>
-        </ul>
+    <p class="eyebrow reveal">Journey</p>
+    <h2 class="reveal">Two tracks, <em>kept apart.</em></h2>
+    <div class="tabs reveal">
+      <button class="tab active" data-tab="job">Track 01 · The job</button>
+      <button class="tab" data-tab="beyond">Track 02 · Beyond the job</button>
+    </div>
+    <div class="tab-panel active" id="tab-job">
+      <div class="timeline">
+        <div class="t-item reveal"><span class="t-year">2024 →</span><div><h3>Mantra Softech</h3><p>Creative Associate. Product films, launches and SaaS storytelling for biometric and identity platforms.</p></div></div>
+        <div class="t-item reveal"><span class="t-year">2021–24</span><div><h3>Aussizz Group → Konze India</h3><p>Education and Immigration brand content. Transferred after a company split — one journey, two names.</p></div></div>
+        <div class="t-item reveal"><span class="t-year">2016–21</span><div><h3>GTPL Hathway &amp; Gujarat Samachar</h3><p>Broadcast and the news desk. Editing against the clock — every project since gets the same test.</p></div></div>
       </div>
-      <div>
-        <h3>Track 02 · Beyond the job</h3>
-        <ul class="list">
-          <li><strong>Iktara</strong> — Chief Editor for Hardik Dave's band. Shabad Parikrama is part of Iktara.</li>
-          <li><strong>Rafinaama</strong> — Creative Head, 50+ artists.</li>
-          <li><strong>Freelance since 2017</strong> — 400+ projects; Victory Group Australia, Aussizz Group Footscray and Arham Gifting built from scratch.</li>
-          <li><strong>Rangtaali, Australia</strong> — posters and reels for 3 years.</li>
-        </ul>
+    </div>
+    <div class="tab-panel" id="tab-beyond">
+      <div class="timeline">
+        <div class="t-item"><span class="t-year">Ongoing</span><div><h3>Iktara</h3><p>Chief Editor for Hardik Dave's band. Shabad Parikrama is part of Iktara.</p></div></div>
+        <div class="t-item"><span class="t-year">2025</span><div><h3>Rafinaama</h3><p>Creative Head. 50+ artists for the Mohd Rafi centenary.</p></div></div>
+        <div class="t-item"><span class="t-year">2017 →</span><div><h3>Freelance brand building</h3><p>400+ projects. Victory Group Australia, Aussizz Group Footscray and Arham Gifting built from scratch. Rangtaali posters and reels for 3 years.</p></div></div>
       </div>
     </div>
   </section>
 
+  <!-- BRANDS -->
   <section class="section" id="brands">
-    <p class="eyebrow">Ahmedabad → Australia</p>
-    <h2>Brands hire him.</h2>
-    <p class="lede">Aussizz Group Footscray · Victory Group · GROSCO · FTS Visa Services, Sydney · Malabar Gold &amp; Diamonds, Australia · Shubh Aus Group, Rangtaali · BMW launch campaign films.</p>
-    <p>He knows the audience because he is from it: Indian families building a life far from home.</p>
+    <p class="eyebrow reveal">Ahmedabad → Australia</p>
+    <h2 class="reveal">Brands hire him.</h2>
+    <div class="brand-cloud reveal">
+      <span>Aussizz Group Footscray</span><span>Victory Group</span><span>GROSCO</span><span>FTS Visa Services · Sydney</span><span>Malabar Gold &amp; Diamonds · Australia</span><span>Shubh Aus Group · Rangtaali</span><span>BMW</span><span>Mantra Softech</span><span>Arham Gifting</span><span>Rayah Media</span>
+    </div>
+    <p class="lede reveal">He knows the audience because he is from it: Indian families building a life far from home.</p>
   </section>
 
+  <!-- ABOUT + CONTACT -->
   <section class="section about">
-    <p class="eyebrow">The person behind it</p>
-    <h2>He listens first, frames second and cuts last.</h2>
-    <p class="lede">What he cares about is what the audience feels after the screen goes dark.</p>
-    <p>Concept, direction, camera, edit, brand and social. English, Hindi, Gujarati.</p>
+    <p class="eyebrow reveal">The person behind it</p>
+    <h2 class="reveal">He listens first, frames second<br>and <em>cuts last.</em></h2>
+    <p class="lede reveal">What he cares about is what the audience feels after the screen goes dark. Concept, direction, camera, edit, brand and social — English, Hindi, Gujarati.</p>
+    <div class="skills reveal">
+      <span>Brand building</span><span>Video storytelling</span><span>Motion graphics</span><span>Content systems</span><span>Live events</span><span>Content writing</span><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span>
+    </div>
   </section>
 
-  <section class="section" id="contact">
-    <p class="eyebrow">Contact</p>
-    <h2>Let's make it land.</h2>
-    <div class="actions">
-      <a class="btn primary" href="https://www.linkedin.com/in/moin-vahora-2ba727120/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://www.instagram.com/moin_2896/" target="_blank" rel="noopener">Instagram @moin_2896</a>
-      <a class="btn" href="https://rayahmedia.co.in/" target="_blank" rel="noopener">Rayah Media</a>
+  <section class="section contact" id="contact">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Let's make it <em>land.</em></h2>
+    <div class="actions reveal">
+      <a class="btn primary magnetic" href="https://www.linkedin.com/in/moin-vahora-2ba727120/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn magnetic" href="https://www.instagram.com/moin_2896/" target="_blank" rel="noopener">Instagram @moin_2896</a>
+      <a class="btn magnetic" href="https://rayahmedia.co.in/" target="_blank" rel="noopener">Rayah Media</a>
+      <a class="btn magnetic" href="https://github.com/vahoramoin2896-cloud" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>© <span id="year"></span> Moin Vahora · Ahmedabad, India</p>
+  <p>© <span id="year"></span> Moin Vahora · Ahmedabad, India · <a href="#top">Back to top ↑</a></p>
 </footer>
 <script src="script.js"></script>
 </body>
