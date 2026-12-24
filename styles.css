@@ -204,3 +204,35 @@ footer{border-top:1px solid var(--line);padding:90px max(6vw,calc((100vw - 1220p
   .pillnav{max-width:94vw;overflow-x:auto}
   .disc.orange,.disc.yellow,.disc.blue,.disc.aqua{width:78vmin;height:78vmin;right:-38vmin;top:10vh;opacity:.92}
 }
+
+/* Aqua Splash theme over the reference dynamic structure */
+:root{--bg:#061a1a;--cream:#f0f7f5;--muted:#a7c6c4;--line:rgba(133,206,209,.24);--orange:#85ced1;--yellow:#a8dde0;--blue:#3f9aa0;--green:#85ced1;--aqua:#85ced1;--deep:#14555a}
+body{background:var(--bg)}
+.disc.orange{background:radial-gradient(circle at 35% 35%,#c4ecee,#85ced1 58%,#2b7f85)}
+.disc.yellow{background:radial-gradient(circle at 35% 35%,#dff5f6,#a8dde0 58%,#3f9aa0)}
+.disc.blue{background:radial-gradient(circle at 35% 35%,#8fd0d4,#3f9aa0 58%,#14555a)}
+.disc.aqua{background:radial-gradient(circle at 35% 35%,#c4ecee,#85ced1 58%,#2b7f85)}
+.kicker,.kicker.yellow,.kicker.aqua{color:var(--aqua)}
+.kicker.blue{color:#7fc9cd}
+.ghost{-webkit-text-stroke:1px rgba(133,206,209,.4)}
+.wordmark span,.row .num,.folder .count,.clock strong,.card .big{color:var(--aqua)}
+.pillnav{background:rgba(6,26,26,.9)}
+.pillnav a.active{background:var(--aqua);color:#06201f}
+.btn.primary{background:var(--aqua);border-color:var(--aqua);color:#06201f}
+.btn:hover{border-color:var(--aqua);color:var(--aqua)}
+.btn.primary:hover{color:#06201f}
+a.row:hover h3{color:var(--aqua)}
+.marquee i,.wall i{color:var(--aqua)}
+.folder:hover{border-color:var(--aqua)}
+.folder.active{background:var(--aqua);color:#06201f}
+.folder.active p{color:#14555a}
+.folder.active .count{color:#06201f}
+.folder .fan span{background:#2b7f85}
+.folder .fan span:nth-child(2){background:#85ced1}
+.folder .fan span:nth-child(3){background:#c4ecee}
+.folder.active .fan span{background:#14555a}
+.folder.active .fan span:nth-child(2){background:#2b7f85}
+.folder.active .fan span:nth-child(3){background:#f0f7f5}
+.contact-inner{background:#0a2424}
+.contact-inner .disc{background:radial-gradient(circle at 35% 35%,#c4ecee,#85ced1 58%,#2b7f85)}
+.clipword{color:var(--aqua)}
