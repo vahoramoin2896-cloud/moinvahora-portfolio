@@ -244,3 +244,11 @@ a.row:hover h3{color:var(--aqua)}
 .fcount{font-family:"JetBrains Mono",monospace;color:var(--aqua);font-size:13px}
 .folder.active .fcount{color:#06201f}
 .stats strong{font-size:clamp(28px,3.6vw,44px)}
+
+/* Final polish */
+.stats strong .count{font-size:inherit;color:inherit}
+.stats>div>span{display:block;margin-top:6px}
+.contact{max-height:92svh;overflow:auto;border-radius:28px}
+.contact-inner{max-height:92svh;overflow:auto}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.card:hover{border-color:var(--aqua)}
