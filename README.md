@@ -1,25 +1,9 @@
-# Moin Vahora — Portfolio
+# Moin Vahora Portfolio
 
-Portfolio website of **Moin Vahora**, Creative Lead for video & brand storytelling, Ahmedabad.
+A creative multi page portfolio for Moin Vahora, Creative Lead for video and brand storytelling, based in Ahmedabad, India and working with clients in Australia.
 
-Live site: https://moinvahora.vercel.app/
+Pages: Home, All work with category folders, Film, and Systems case studies. Contact opens as a sheet on every page.
 
-He doesn't specialise. That's the point. 10+ years across broadcast, tech, Education and Immigration, tourism, film and live events.
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-```
-
-## Deploy
-
-Static site — deploy this repository on Vercel (framework preset: Other, no build command) or GitHub Pages (branch: `main`, folder: `/`).
-
-## Links
-
-- LinkedIn: https://www.linkedin.com/in/moin-vahora-2ba727120/
-- Instagram: https://www.instagram.com/moin_2896/
-- Rayah Media: https://rayahmedia.co.in/
+Live: https://vahoramoin2896-cloud.github.io/moinvahora-portfolio/
+Main portfolio: https://moinvahora.vercel.app/
+LinkedIn: https://www.linkedin.com/in/moin-vahora-2ba727120/
