@@ -62,7 +62,7 @@ a.row:hover{background:rgba(244,234,217,.05);padding-left:14px}
 .folder::before{content:"";position:absolute;top:-1px;left:-1px;width:44%;height:26px;background:inherit;border:1px solid var(--line);border-bottom:0;border-radius:10px 16px 0 0;transform:translateY(-100%)}
 .folder:hover{transform:translateY(-6px) rotate(-.6deg)}
 .folder.active{background:var(--cream);color:#171208}
-.folder .count{position:absolute;top:18px;left:22px;font-family:"JetBrains Mono",monospace}
+.folder .fcount{position:absolute;top:18px;left:22px;font-family:"JetBrains Mono",monospace}
 .folder h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:1.45rem;margin:0}
 .folder p{color:inherit;opacity:.72;margin:.4em 0 0;font-size:.94rem}
 .folder .fan{position:absolute;top:12px;right:16px;display:flex}
@@ -175,8 +175,8 @@ a.row:hover h3{color:var(--orange)}
 .folder.active p{color:#5c5344}
 .folder h3{font-size:21px;margin:12px 0 6px}
 .folder p{color:var(--muted);font-size:14px;margin:0}
-.folder .count{font-family:"JetBrains Mono",monospace;color:var(--orange);font-size:13px}
-.folder.active .count{color:var(--orange)}
+.folder .fcount{font-family:"JetBrains Mono",monospace;color:var(--orange);font-size:13px}
+.folder.active .fcount{color:var(--orange)}
 .folder .fan{display:flex;gap:5px}
 .folder .fan span{width:34px;height:44px;border-radius:5px;background:var(--orange);transform:rotate(-7deg)}
 .folder .fan span:nth-child(2){background:var(--yellow);transform:rotate(0)}
@@ -215,7 +215,7 @@ body{background:var(--bg)}
 .kicker,.kicker.yellow,.kicker.aqua{color:var(--aqua)}
 .kicker.blue{color:#7fc9cd}
 .ghost{-webkit-text-stroke:1px rgba(133,206,209,.4)}
-.wordmark span,.row .num,.folder .count,.clock strong,.card .big{color:var(--aqua)}
+.wordmark span,.row .num,.folder .fcount,.clock strong,.card .big{color:var(--aqua)}
 .pillnav{background:rgba(6,26,26,.9)}
 .pillnav a.active{background:var(--aqua);color:#06201f}
 .btn.primary{background:var(--aqua);border-color:var(--aqua);color:#06201f}
@@ -226,7 +226,7 @@ a.row:hover h3{color:var(--aqua)}
 .folder:hover{border-color:var(--aqua)}
 .folder.active{background:var(--aqua);color:#06201f}
 .folder.active p{color:#14555a}
-.folder.active .count{color:#06201f}
+.folder.active .fcount{color:#06201f}
 .folder .fan span{background:#2b7f85}
 .folder .fan span:nth-child(2){background:#85ced1}
 .folder .fan span:nth-child(3){background:#c4ecee}
@@ -236,3 +236,11 @@ a.row:hover h3{color:var(--aqua)}
 .contact-inner{background:#0a2424}
 .contact-inner .disc{background:radial-gradient(circle at 35% 35%,#c4ecee,#85ced1 58%,#2b7f85)}
 .clipword{color:var(--aqua)}
+
+/* Hero fits first screen, disc behind headline */
+.scene:first-child{min-height:100svh;padding-top:104px;padding-bottom:96px}
+.scene:first-child h1{font-size:clamp(52px,9vw,124px)}
+.disc.orange{width:54vmin;height:54vmin;right:-16vmin;top:20vh}
+.fcount{font-family:"JetBrains Mono",monospace;color:var(--aqua);font-size:13px}
+.folder.active .fcount{color:#06201f}
+.stats strong{font-size:clamp(28px,3.6vw,44px)}
