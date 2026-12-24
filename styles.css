@@ -260,3 +260,48 @@ a.row:hover h3{color:var(--aqua)}
 .contact-inner .disc{background:radial-gradient(circle at 32% 30%,#4fa8ad 0%,#256e73 46%,#0d3d41 78%,#072a2d 100%)}
 .scene h1,.scene h2{text-shadow:0 2px 28px rgba(3,18,18,.45)}
 .scene .lede{text-shadow:0 1px 14px rgba(3,18,18,.55)}
+
+/* Moon texture on round elements, current Aqua colour kept */
+.disc{overflow:hidden;box-shadow:inset -38px -28px 70px rgba(2,20,20,.55),inset 18px 14px 44px rgba(196,236,238,.16)}
+.disc::before,.disc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.disc::before{
+  background:
+    radial-gradient(circle at 30% 34%,rgba(3,26,27,.34) 0 5.5%,rgba(196,236,238,.16) 6.2%,transparent 7.4%),
+    radial-gradient(circle at 58% 24%,rgba(3,26,27,.30) 0 3.8%,rgba(196,236,238,.14) 4.5%,transparent 5.6%),
+    radial-gradient(circle at 70% 52%,rgba(3,26,27,.36) 0 7%,rgba(196,236,238,.13) 7.8%,transparent 9.2%),
+    radial-gradient(circle at 42% 64%,rgba(3,26,27,.28) 0 4.6%,rgba(196,236,238,.12) 5.3%,transparent 6.5%),
+    radial-gradient(circle at 22% 70%,rgba(3,26,27,.32) 0 3.2%,rgba(196,236,238,.12) 3.9%,transparent 5%),
+    radial-gradient(circle at 82% 76%,rgba(3,26,27,.26) 0 2.8%,transparent 4.2%),
+    radial-gradient(circle at 48% 44%,rgba(3,26,27,.18) 0 9%,transparent 12%),
+    radial-gradient(circle at 64% 82%,rgba(3,26,27,.22) 0 5%,transparent 7%);
+  mix-blend-mode:overlay;opacity:.85}
+.disc::after{
+  background:
+    radial-gradient(circle at 36% 28%,rgba(240,247,245,.14),transparent 34%),
+    radial-gradient(circle at 78% 88%,rgba(2,18,18,.42),transparent 46%),
+    repeating-radial-gradient(circle at 50% 50%,rgba(240,247,245,.025) 0 2px,transparent 2px 7px);
+  mix-blend-mode:soft-light}
+
+/* Low opacity galaxy particles and lively nebula behind whole site */
+body::before,body::after{content:"";position:fixed;inset:-12%;pointer-events:none;z-index:0}
+body::before{
+  background:
+    radial-gradient(circle at 18% 24%,rgba(133,206,209,.16),transparent 30%),
+    radial-gradient(circle at 82% 18%,rgba(63,154,160,.13),transparent 34%),
+    radial-gradient(circle at 68% 78%,rgba(133,206,209,.10),transparent 36%),
+    radial-gradient(circle at 26% 86%,rgba(20,85,90,.18),transparent 38%);
+  filter:blur(28px);opacity:.55;animation:nebulaDrift 26s ease-in-out infinite alternate}
+body::after{
+  background-image:
+    radial-gradient(rgba(240,247,245,.75) .7px,transparent 1.1px),
+    radial-gradient(rgba(133,206,209,.65) .9px,transparent 1.4px),
+    radial-gradient(rgba(240,247,245,.45) .6px,transparent 1px),
+    radial-gradient(rgba(168,221,224,.5) 1.1px,transparent 1.7px);
+  background-size:170px 170px,260px 260px,120px 120px,340px 340px;
+  background-position:12px 30px,80px 110px,44px 76px,150px 40px;
+  opacity:.20;animation:starTwinkle 7s ease-in-out infinite alternate,starDrift 90s linear infinite}
+main,footer{position:relative;z-index:1}
+@keyframes nebulaDrift{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1.2%,0) scale(1.06)}}
+@keyframes starTwinkle{from{opacity:.13}to{opacity:.26}}
+@keyframes starDrift{from{background-position:12px 30px,80px 110px,44px 76px,150px 40px}to{background-position:12px 200px,80px 370px,44px 196px,150px 380px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
