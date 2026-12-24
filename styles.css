@@ -470,3 +470,11 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:300px;z-
   background:linear-gradient(180deg,#041414 0%,rgba(4,20,20,.88) 30%,rgba(4,20,20,.42) 62%,transparent 100%)}
 .bh-video{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 240px);mask-image:linear-gradient(180deg,transparent 0,#000 240px)}
 .wordmark{text-shadow:0 2px 16px rgba(0,0,0,.85)}
+
+/* Moon shadow removed, whitehole removed, background softer */
+.disc{box-shadow:none!important;filter:none}
+.disc::after{box-shadow:none!important}
+.wormhole{display:none!important}
+#nebulaCanvas{opacity:.34}
+body::before,body::after{opacity:.5}
+.ghost{opacity:.55}
