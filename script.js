@@ -204,6 +204,9 @@
         onReady: function (e) { e.target.mute(); e.target.seekTo(START, true); e.target.playVideo(); },
         onStateChange: function (e) {
           if (e.data === YT.PlayerState.ENDED && !restarting) restart();
+          if (e.data === YT.PlayerState.PAUSED && !restarting) {
+            setTimeout(function () { try { player.playVideo(); } catch (err) {} }, 300);
+          }
         }
       }
     });
