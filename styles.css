@@ -94,8 +94,8 @@ dialog.contact::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 .contact-inner .disc{width:340px;height:340px;background:var(--orange);right:-150px;top:-150px}
 .contact-inner>*{position:relative;z-index:1}
 .close{position:absolute;top:18px;right:18px;z-index:2;background:rgba(244,234,217,.1);color:var(--cream);border:1px solid var(--line);width:42px;height:42px;border-radius:50%;font-size:1.1rem;cursor:pointer}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
 .marquee-track{display:flex;gap:30px;width:max-content;white-space:nowrap;font-family:"Archivo Black",Inter,sans-serif;font-size:1.4rem;animation:scroll 28s linear infinite}
 .marquee-track i{color:var(--orange);font-style:normal}
