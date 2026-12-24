@@ -516,3 +516,11 @@ footer::before{display:none}
 .contact-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,20,.62),rgba(4,20,20,.38) 45%,rgba(4,20,20,.78)),
   linear-gradient(90deg,rgba(4,20,20,.66),rgba(4,20,20,.22) 70%)}
 .contact-inner>*:not(.contact-video){position:relative;z-index:2}
+
+/* Moon clean edge, no shadow around */
+.disc{box-shadow:none!important;filter:none!important;border:0;outline:0}
+.disc.orange,.disc.aqua,.disc.yellow,.disc.blue,.contact-inner .disc{background:#2f7d82}
+.disc::before{inset:-6%;background-size:112% 112%;opacity:.30;
+  -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 78%);
+  mask-image:radial-gradient(circle,#000 62%,transparent 78%)}
+.disc::after{display:none!important}
