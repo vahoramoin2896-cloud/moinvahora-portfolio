@@ -447,3 +447,12 @@ footer p{text-shadow:0 2px 18px rgba(0,0,0,.8)}
 .blackhole.small::before{top:-24%}
 .blackhole.small::after{bottom:-24%;transform:translateX(-50%) rotate(180deg)}
 @keyframes bhJet{from{opacity:.45;scale:.92}to{opacity:.95;scale:1.08}}
+
+/* Wormhole spiral arms */
+.wormhole::before{
+  background:
+    repeating-conic-gradient(from 0deg,rgba(133,206,209,.42) 0 14deg,transparent 14deg 42deg),
+    conic-gradient(from 20deg,transparent,rgba(240,247,245,.34),transparent 30%,rgba(79,168,173,.42),transparent 58%,rgba(133,206,209,.36),transparent);
+  -webkit-mask-image:radial-gradient(circle,transparent 0 18%,#000 34%,#000 82%,transparent 100%);
+  mask-image:radial-gradient(circle,transparent 0 18%,#000 34%,#000 82%,transparent 100%);
+  filter:blur(4px);animation:wormSpin 7s linear infinite}
