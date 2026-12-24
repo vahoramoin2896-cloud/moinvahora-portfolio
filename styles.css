@@ -479,3 +479,10 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:300px;z-
 body::before,body::after{opacity:.5}
 .ghost{opacity:.55}
 .disc::after{background:none!important;opacity:0}
+
+/* Stronger seamless merge between last two slides */
+main .scene:last-child{padding-bottom:320px}
+main .scene:last-child::after{height:420px;background:linear-gradient(180deg,transparent 0%,rgba(10,42,44,.30) 34%,rgba(7,32,33,.72) 68%,rgba(5,24,24,.96) 100%)}
+footer{margin-top:-280px}
+footer::before{height:460px;background:linear-gradient(180deg,rgba(5,24,24,.96) 0%,rgba(5,24,24,.78) 34%,rgba(5,24,24,.34) 68%,transparent 100%)}
+.bh-video{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 420px);mask-image:linear-gradient(180deg,transparent 0,#000 420px)}
