@@ -19,7 +19,7 @@ main{position:relative}
 .scene{position:relative;min-height:100svh;padding:clamp(96px,14vh,150px) clamp(22px,7vw,96px) 120px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .scene.short{min-height:auto;padding-top:90px;padding-bottom:90px}
 .disc{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
-.disc.orange{width:72vmin;height:72vmin;background:var(--orange);right:-24vmin;top:8vh}
+.disc.orange{width:56vmin;height:56vmin;background:var(--orange);right:-18vmin;top:12vh;opacity:.94}
 .disc.yellow{width:64vmin;height:64vmin;background:var(--yellow);left:-26vmin;top:16vh}
 .disc.blue{width:66vmin;height:66vmin;background:var(--blue);right:-28vmin;bottom:-18vmin}
 .disc.aqua{width:58vmin;height:58vmin;background:var(--aqua);left:-24vmin;bottom:-20vmin}
@@ -33,7 +33,8 @@ h3{font-size:1.35rem;margin:.2em 0 .35em}
 .muted{color:var(--muted)}
 .kicker{color:var(--orange)}
 .kicker.yellow{color:var(--yellow)} .kicker.blue{color:#8fb0ff} .kicker.aqua{color:var(--aqua)} .kicker.green{color:var(--green)}
-.clipword{background:url("https://moinvahora.vercel.app/images/portrait.jpg") center 30%/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.clipword{color:var(--orange)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.clipword{background:url("https://moinvahora.vercel.app/images/portrait.jpg") center 30%/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}}
 .scrollcue{margin-top:56px;color:var(--muted)}
 .scrollcue b{display:inline-block;animation:bob 1.8s ease-in-out infinite;color:var(--orange)}
 @keyframes bob{50%{transform:translateY(8px)}}
