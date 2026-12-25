@@ -290,7 +290,7 @@
   var reels=[["Abhishek Shah","Acting workshop"],["Aishwarya Majmudar","Artist reel"],["Rangtaali","Melbourne garba"],["Mitrac C7","Product reel"],["Iktara","Live stage"],["Rafinaama","50+ artists"],["BMW","Launch film"],["Arham Gifting","Brand reel"]];
   document.querySelectorAll("[data-pin]").forEach(function(wrap){
     var steps=parseInt(wrap.getAttribute("data-steps"),10)||1;
-    if(!reduced){var per=window.innerWidth<760?24:38;wrap.style.height=(steps*per+100)+"svh";}
+    if(!reduced){var per=window.innerWidth<760?16:26;wrap.style.height=(steps*per+100)+"svh";}
     var items=wrap.querySelectorAll("[data-step]");
     var counter=wrap.querySelector("[data-counter]");
     var name=wrap.querySelector("[data-reel-name]"), meta=wrap.querySelector("[data-reel-meta]");

@@ -796,3 +796,63 @@ main .scene:last-child{padding-bottom:22vh}
  .row h3{font-size:clamp(1.3rem,6.4vw,2rem)}
  .pillnav{max-width:94vw}
 }
+
+/* ===== cosmos19 thorough flaw fixes ===== */
+.scene{min-height:auto;justify-content:flex-start;padding:12vh 6vw 14vh}
+.scene.hero{min-height:100svh;justify-content:center}
+.scene.leader{min-height:82svh;justify-content:center}
+.hero-eyebrow{position:relative;top:auto;left:auto;right:auto;margin:0 0 4vh}
+.hero-title{align-items:center;text-align:center}
+.clipword{font-size:clamp(3.6rem,16vw,15rem)}
+.split{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.split>*{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.stats strong{font-size:clamp(1.5rem,3.6vw,3.4rem);white-space:nowrap}
+.stats strong .fcount{display:inline}
+.poster,.portrait{background:linear-gradient(160deg,#2f7d82,#0a2e30);min-height:280px}
+.marquee{padding:2.5vh 0}
+.ghost{right:2vw!important}
+.chapter .ghost{right:2vw;top:4vh}
+.disc.orange,.disc.yellow,.disc.blue,.disc.aqua{width:min(38vmin,420px);height:min(38vmin,420px);right:-12vmin;opacity:.42}
+.credit.near{opacity:.55;filter:none}
+.pinsticky{justify-content:center}
+.credits{width:100%}
+.phone-screen{position:relative;background:linear-gradient(200deg,rgba(133,206,209,.55),rgba(10,46,48,.88) 72%),
+ url("https://moinvahora.vercel.app/images/portrait.jpg") center 12%/cover no-repeat}
+.phone-screen::before{content:"▶";position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+ width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#042222;
+ background:rgba(196,236,238,.9);box-shadow:0 0 34px rgba(133,206,209,.65)}
+.reel-disc{width:min(72vw,400px)!important;height:min(72vw,400px)!important;opacity:.35}
+.row h3,.row p{overflow-wrap:anywhere}
+.folder{padding-top:22px}
+.folder .fan{position:absolute;top:18px;right:18px;margin:0}
+.folder .fan span{width:30px;height:40px}
+.folder .fcount{position:relative;top:auto;right:auto;display:block;margin-bottom:10px}
+.folder h3{max-width:78%}
+.contact-sheet{grid-template-columns:repeat(6,minmax(0,1fr))}
+.contact-sheet span{aspect-ratio:16/10!important;min-height:54px;min-width:0;overflow:hidden}
+.bh-video{background:radial-gradient(circle at 72% 46%,rgba(133,206,209,.5),rgba(47,125,130,.25) 34%,#020d0d 68%)}
+.wordmark{font-size:12px;top:14px}
+@media(max-width:760px){
+ .scene{padding:10vh 6vw 15vh}
+ .scene.hero{padding:12vh 4vw 15vh}
+ .split{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+ .stats strong{font-size:1.45rem}
+ .stats span{font-size:8.5px;letter-spacing:.1em}
+ .poster,.portrait{max-height:52svh;min-height:240px}
+ .contact-sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .folders{grid-template-columns:minmax(0,1fr)}
+ .folder h3{max-width:72%}
+ .credit.near{opacity:.5}
+ .phone{width:min(250px,66vw)}
+ .leader{min-height:70svh}
+ h2{overflow-wrap:anywhere}
+}
+
+/* cosmos19b sticky + hero contrast + stats inline */
+.scene{overflow-x:clip;overflow-y:visible}
+.clipword{background-image:linear-gradient(100deg,#f2f7f5,#85ced1 55%,#4fa8ad);background-blend-mode:normal}
+.stats>div>span{display:block}
+.stats strong span{display:inline!important}
+.stats strong .fcount{font:inherit;letter-spacing:inherit;color:inherit}
