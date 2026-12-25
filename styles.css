@@ -1100,3 +1100,55 @@ footer{min-height:80svh;padding:12vh 6vw 17vh;justify-content:center}
 .phone-img{opacity:.88!important;filter:brightness(1.18) saturate(1.05);color:transparent;font-size:0}
 
 @media(max-width:760px){.reel-count{bottom:15vh;right:6vw;font-size:3rem}}
+
+/* ===== cosmos24 final polish ===== */
+/* fixed nav/logo clearance */
+.scene{padding-top:max(12vh,96px);padding-bottom:max(15vh,128px)}
+.scene.hero{padding-top:max(13vh,104px)}
+main .scene:last-child{padding-bottom:48px}
+footer{padding-top:9vh;padding-bottom:148px;min-height:72svh}
+.pinsticky{padding:88px 0 104px}
+.credits-window{max-height:calc(100svh - 232px);overflow:hidden}
+.reels-stage{position:relative;padding:88px 0 104px}
+/* reels portrait only, smaller play, counter near phone */
+.phone-screen{background:radial-gradient(circle at 50% 26%,rgba(196,236,238,.42),transparent 58%),linear-gradient(180deg,rgba(4,20,20,.05),rgba(4,20,20,.26) 55%,rgba(4,20,20,.84)),url("https://moinvahora.vercel.app/images/portrait.jpg") center 14%/cover no-repeat}
+.phone-screen::before{width:52px!important;height:52px!important;font-size:18px!important;top:34%}
+.reel-count{right:calc(50% - 230px);bottom:16vh;font-size:clamp(2.6rem,6vw,5rem);opacity:.9}
+/* contrast brighten */
+.meta,.muted,.row .meta,.card .mono{color:#c9f0ef!important}
+.row p,.card p,.lede{color:rgba(242,247,245,.94)!important}
+.stats strong{color:#ffffff!important}
+.stats>div>span{color:rgba(242,247,245,.92)!important}
+.row .meta{background:rgba(3,18,18,.72);border:1px solid rgba(133,206,209,.38);border-radius:999px;padding:6px 10px;align-self:start}
+.folder .meta,.folder p{color:rgba(242,247,245,.94)!important}
+/* ghost fully inside */
+.ghost{right:3vw!important;max-width:92vw!important;font-size:clamp(2.8rem,10vw,9rem)}
+.culture-ghost{right:3vw!important;max-width:94vw!important;font-size:clamp(2.2rem,8.5vw,7.5rem)}
+.chapter .ghost{right:3vw!important;top:10vh}
+/* film hero/chapter fill right side */
+.page-film .scene.letterbox h1,.page-film .chapter h2{max-width:12ch}
+.page-film .scene.letterbox .lede{max-width:78ch}
+.page-film .chapter .lede{width:min(1020px,100%);max-width:1020px}
+.page-film .chapter{padding-right:6vw}
+@media(max-width:760px){
+ .scene{padding-top:max(11vh,88px);padding-bottom:max(14vh,116px)}
+ footer{padding-bottom:132px;min-height:70svh}
+ .pinsticky,.reels-stage{padding:80px 0 96px}
+ .credits-window{max-height:calc(100svh - 216px)}
+ .reel-count{right:7vw;bottom:13vh;font-size:2.4rem}
+ .ghost{font-size:13vw}
+ .culture-ghost{font-size:10vw}
+ .page-film .chapter .lede{width:100%}
+}
+/* cosmos24b screenshot corrections */
+.credit.active{opacity:1!important}.credit.active h3{color:#ffffff!important}
+.credit.near{opacity:.78!important}.credit.near h3{color:#e8f6f5!important}
+.credit p{color:rgba(242,247,245,.92)!important}
+.reels-stage{justify-content:center!important;padding:72px 0 104px}
+.phone{width:min(252px,64vw)}
+.phone-img{opacity:.88}
+.reel-count{bottom:112px}
+@media(max-width:760px){.phone{width:min(232px,62vw)}.reel-count{bottom:104px;right:8vw}}
+.pinsticky{position:sticky!important;top:0}
+.reel-count{bottom:168px}
+@media(max-width:760px){.reel-count{bottom:150px}}

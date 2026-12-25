@@ -289,8 +289,7 @@
 (function(){
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PORTRAIT="https://moinvahora.vercel.app/images/portrait.jpg";
-  var POSTER="https://moinvahora.vercel.app/images/dr-d-show-poster.webp";
-  var reels=[["Abhishek Shah","Acting workshop",PORTRAIT],["Aishwarya Majmudar","Artist reel",PORTRAIT],["Rangtaali","Melbourne garba",PORTRAIT],["Mitrac C7","Product reel",POSTER],["Iktara","Live stage",PORTRAIT],["Rafinaama","50+ artists",POSTER],["BMW","Launch film",PORTRAIT],["Arham Gifting","Brand reel",POSTER]];
+  var reels=[["Abhishek Shah","Acting workshop",PORTRAIT],["Aishwarya Majmudar","Artist reel",PORTRAIT],["Rangtaali","Melbourne garba",PORTRAIT],["Mitrac C7","Product reel",PORTRAIT],["Iktara","Live stage",PORTRAIT],["Rafinaama","50+ artists",PORTRAIT],["BMW","Launch film",PORTRAIT],["Arham Gifting","Brand reel",PORTRAIT]];
   document.querySelectorAll("[data-pin]").forEach(function(wrap){
     var steps=parseInt(wrap.getAttribute("data-steps"),10)||1;
     var items=Array.prototype.slice.call(wrap.querySelectorAll("[data-step]"));
@@ -316,7 +315,7 @@
       items.forEach(function(el){el.style.display="block";el.style.opacity="1";el.classList.add("active");});
       return;
     }
-    function sizeWrap(){var mob=window.innerWidth<760;var per=name?(mob?6.5:8):(mob?7.5:9.5);wrap.style.height=(steps*per+72)+"svh";}
+    function sizeWrap(){var mob=window.innerWidth<760;var per=name?(mob?6.5:8):(mob?7.5:9.5);wrap.style.height=(steps*per+(name?100:30))+"svh";}
     var target=0,current=0,last=-1;
     function measure(){
       var r=wrap.getBoundingClientRect();
