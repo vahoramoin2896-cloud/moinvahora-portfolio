@@ -59,10 +59,9 @@
     var i = 0;
     setInterval(function () {
       i = (i + 1) % words.length;
-      rot.style.opacity = "0";
-      setTimeout(function () { rot.textContent = words[i]; rot.style.opacity = "1"; }, 220);
-    }, 2100);
-    rot.style.transition = "opacity .22s ease";
+      rot.classList.add("roll");
+      setTimeout(function () { rot.textContent = words[i]; rot.classList.remove("roll"); }, 460);
+    }, 2400);
   }
 
   /* Marquee loop */
@@ -283,4 +282,59 @@
     else setTimeout(waitYT, 400);
   }
   waitYT();
+})();
+
+/* cosmos17 pinned scroll scrub, damped */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reels=[["Abhishek Shah","Acting workshop"],["Aishwarya Majmudar","Artist reel"],["Rangtaali","Melbourne garba"],["Mitrac C7","Product reel"],["Iktara","Live stage"],["Rafinaama","50+ artists"],["BMW","Launch film"],["Arham Gifting","Brand reel"]];
+  document.querySelectorAll("[data-pin]").forEach(function(wrap){
+    var steps=parseInt(wrap.getAttribute("data-steps"),10)||1;
+    if(!reduced) wrap.style.height=(steps*55+100)+"svh";
+    var items=wrap.querySelectorAll("[data-step]");
+    var counter=wrap.querySelector("[data-counter]");
+    var name=wrap.querySelector("[data-reel-name]"), meta=wrap.querySelector("[data-reel-meta]");
+    var target=0,current=0,last=-1;
+    function measure(){
+      var r=wrap.getBoundingClientRect();
+      var total=Math.max(1,wrap.offsetHeight-window.innerHeight);
+      target=Math.min(1,Math.max(0,-r.top/total));
+    }
+    function frame(){
+      current+=(target-current)*.09;
+      if(Math.abs(target-current)<.0005)current=target;
+      var idx=Math.min(steps-1,Math.floor(current*steps));
+      if(idx!==last){
+        last=idx;
+        items.forEach(function(el,i){el.classList.toggle("active",i===idx);});
+        if(counter)counter.textContent=String(idx+1).padStart(2,"0")+" / "+String(steps).padStart(2,"0");
+        if(name&&reels[idx]){name.textContent=reels[idx][0];if(meta)meta.textContent=reels[idx][1];}
+      }
+      wrap.style.setProperty("--p",current.toFixed(4));
+      requestAnimationFrame(frame);
+    }
+    if(reduced){items.forEach(function(el){el.classList.add("active");});return;}
+    measure();window.addEventListener("scroll",measure,{passive:true});window.addEventListener("resize",measure);
+    requestAnimationFrame(frame);
+  });
+  /* monitor playhead follows scroll */
+  var mon=document.querySelector(".monitor");
+  if(mon&&!reduced){
+    window.addEventListener("scroll",function(){
+      var r=mon.getBoundingClientRect();
+      var p=Math.min(1,Math.max(0,(window.innerHeight-r.top)/(window.innerHeight+r.height)));
+      mon.style.setProperty("--p",p.toFixed(3));
+    },{passive:true});
+  }
+  /* countdown leader cycles 3 2 1 when visible */
+  var leader=document.querySelector("[data-leader]");
+  if(leader&&!reduced&&"IntersectionObserver" in window){
+    var n=3,timer=null;
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting&&!timer){timer=setInterval(function(){n=n>1?n-1:3;leader.textContent=n;},1000);}
+        if(!e.isIntersecting&&timer){clearInterval(timer);timer=null;n=3;leader.textContent=3;}
+      });
+    },{threshold:.4}).observe(leader);
+  }
 })();
