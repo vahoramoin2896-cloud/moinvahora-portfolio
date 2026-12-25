@@ -1152,3 +1152,39 @@ footer{padding-top:9vh;padding-bottom:148px;min-height:72svh}
 .pinsticky{position:sticky!important;top:0}
 .reel-count{bottom:168px}
 @media(max-width:760px){.reel-count{bottom:150px}}
+
+/* ===== cosmos25 moon restored prominent ===== */
+.scene{isolation:isolate}
+.scene>.disc{z-index:0!important;opacity:.96!important;max-width:none!important;max-height:none!important;
+ width:62vmin!important;height:62vmin!important;right:-20vmin!important;top:7vh!important;left:auto!important;bottom:auto!important;
+ background:#357f85!important;box-shadow:none!important;filter:none!important;border:0!important;outline:0!important;overflow:hidden}
+.scene>.disc.hero-moon{width:70vmin!important;height:70vmin!important;right:-22vmin!important;top:4vh!important;background:#3d9298!important}
+.disc::before{opacity:.45!important;filter:grayscale(1) contrast(1.18) brightness(.88)!important;
+ inset:-4%!important;background-size:108% 108%!important;background-position:center!important;
+ -webkit-mask-image:radial-gradient(circle,#000 82%,transparent 98%)!important;
+ mask-image:radial-gradient(circle,#000 82%,transparent 98%)!important;mix-blend-mode:overlay}
+.disc::after{display:none!important}
+.scene>*:not(.disc):not(.ghost):not(.hero-wash):not(.orbit){position:relative;z-index:2}
+.hero-title,.hero-eyebrow,.hero .scrollcue{text-shadow:0 3px 22px rgba(2,14,14,.88),0 1px 6px rgba(2,14,14,.9)}
+.reel-disc{width:min(72vw,560px)!important;height:min(72vw,560px)!important;max-width:none!important;max-height:none!important;opacity:.92!important;background:#357f85!important}
+@media(max-width:760px){
+ .scene>.disc{width:72vw!important;height:72vw!important;right:-30vw!important;top:2vh!important;opacity:.94!important}
+ .scene>.disc.hero-moon{width:80vw!important;height:80vw!important;right:-32vw!important;top:5vh!important}
+ .reel-disc{width:78vw!important;height:78vw!important;opacity:.9!important}
+}
+
+/* cosmos25 moon slow 3D rotation feel, minor motion */
+@keyframes moonTurn{
+ 0%{transform:perspective(900px) rotateY(-6deg) rotateX(2deg) scale(1)}
+ 50%{transform:perspective(900px) rotateY(0deg) rotateX(-1deg) scale(1.015)}
+ 100%{transform:perspective(900px) rotateY(6deg) rotateX(2deg) scale(1)}
+}
+@keyframes moonTexturePan{
+ 0%{background-position:40% 46%}
+ 100%{background-position:60% 54%}
+}
+.scene>.disc,.reel-disc{animation:moonTurn 18s ease-in-out infinite alternate;transform-origin:center;will-change:transform}
+.disc::before{background-size:118% 118%!important;animation:moonTexturePan 36s ease-in-out infinite alternate;will-change:background-position}
+@media(prefers-reduced-motion:reduce){
+ .scene>.disc,.reel-disc,.disc::before{animation:none!important}
+}
