@@ -285,7 +285,7 @@
   waitYT();
 })();
 
-/* cosmos21 pinned scroll scrub: foolproof visible window, no mask, no track translate */
+/* cosmos22 pinned scroll scrub: foolproof visible window, no mask, no track translate */
 (function(){
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PORTRAIT="https://moinvahora.vercel.app/images/portrait.jpg";
@@ -316,7 +316,7 @@
       items.forEach(function(el){el.style.display="block";el.style.opacity="1";el.classList.add("active");});
       return;
     }
-    function sizeWrap(){var per=window.innerWidth<760?11:15;wrap.style.height=(steps*per+100)+"svh";}
+    function sizeWrap(){var mob=window.innerWidth<760;var per=name?(mob?8:9.5):(mob?9:11.5);wrap.style.height=(steps*per+100)+"svh";}
     var target=0,current=0,last=-1;
     function measure(){
       var r=wrap.getBoundingClientRect();
