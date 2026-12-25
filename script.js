@@ -104,7 +104,7 @@
       var key = f.getAttribute("data-folder");
       var label = f.querySelector("h3").textContent;
       applyFolder(key, label, true);
-      try { history.replaceState(null, "", key === "all" ? "work.html" : "work.html?c=" + key); } catch (e) {}
+      try { history.replaceState(null, "", key === "all" ? "work.html?v=cosmos20" : "work.html?v=cosmos20&c=" + key); } catch (e) {}
     });
   });
   if (folders.length) {
@@ -284,16 +284,25 @@
   waitYT();
 })();
 
-/* cosmos17 pinned scroll scrub, damped */
+/* cosmos20 pinned scroll scrub, damped, credits centred in masked viewport */
 (function(){
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var reels=[["Abhishek Shah","Acting workshop"],["Aishwarya Majmudar","Artist reel"],["Rangtaali","Melbourne garba"],["Mitrac C7","Product reel"],["Iktara","Live stage"],["Rafinaama","50+ artists"],["BMW","Launch film"],["Arham Gifting","Brand reel"]];
   document.querySelectorAll("[data-pin]").forEach(function(wrap){
     var steps=parseInt(wrap.getAttribute("data-steps"),10)||1;
-    if(!reduced){var per=window.innerWidth<760?16:26;wrap.style.height=(steps*per+100)+"svh";}
     var items=wrap.querySelectorAll("[data-step]");
     var counter=wrap.querySelector("[data-counter]");
     var name=wrap.querySelector("[data-reel-name]"), meta=wrap.querySelector("[data-reel-meta]");
+    var viewport=wrap.querySelector(".credits-viewport");
+    var track=wrap.querySelector(".credits-track");
+    var centres=[];
+    function sizeWrap(){
+      if(!reduced){var per=window.innerWidth<760?13:18;wrap.style.height=(steps*per+100)+"svh";}
+    }
+    function measureCentres(){
+      centres=[];
+      items.forEach(function(el){centres.push(el.offsetTop+el.offsetHeight/2);});
+    }
     var target=0,current=0,last=-1;
     function measure(){
       var r=wrap.getBoundingClientRect();
@@ -303,7 +312,14 @@
     function frame(){
       current+=(target-current)*.09;
       if(Math.abs(target-current)<.0005)current=target;
-      var idx=Math.min(steps-1,Math.floor(current*steps));
+      var pos=current*(steps-1);
+      var idx=Math.min(steps-1,Math.max(0,Math.round(pos)));
+      if(track&&viewport&&centres.length){
+        var lo=Math.min(steps-1,Math.floor(pos)), hi=Math.min(steps-1,lo+1), f=pos-lo;
+        var centre=centres[lo]+(centres[hi]-centres[lo])*f;
+        var y=viewport.clientHeight/2-centre;
+        track.style.transform="translate3d(0,"+y.toFixed(1)+"px,0)";
+      }
       if(idx!==last){
         last=idx;
         items.forEach(function(el,i){el.classList.toggle("active",i===idx);el.classList.toggle("near",Math.abs(i-idx)<=2&&i!==idx);});
@@ -314,7 +330,10 @@
       requestAnimationFrame(frame);
     }
     if(reduced){items.forEach(function(el){el.classList.add("active");});return;}
-    measure();window.addEventListener("scroll",measure,{passive:true});window.addEventListener("resize",measure);
+    sizeWrap();measureCentres();measure();
+    window.addEventListener("scroll",measure,{passive:true});
+    window.addEventListener("resize",function(){sizeWrap();measureCentres();measure();});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measureCentres();});
     requestAnimationFrame(frame);
   });
   /* monitor playhead follows scroll */
