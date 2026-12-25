@@ -524,3 +524,9 @@ footer::before{display:none}
   -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 78%);
   mask-image:radial-gradient(circle,#000 62%,transparent 78%)}
 .disc::after{display:none!important}
+
+/* cosmos16 roles grid */
+.grid.roles{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.grid.roles .card{padding:18px 20px}
+.grid.roles .card h3{margin:0 0 6px;font-size:1.05rem}
+.grid.roles .card p{margin:0;font-size:.92rem}
