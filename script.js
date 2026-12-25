@@ -290,7 +290,7 @@
   var reels=[["Abhishek Shah","Acting workshop"],["Aishwarya Majmudar","Artist reel"],["Rangtaali","Melbourne garba"],["Mitrac C7","Product reel"],["Iktara","Live stage"],["Rafinaama","50+ artists"],["BMW","Launch film"],["Arham Gifting","Brand reel"]];
   document.querySelectorAll("[data-pin]").forEach(function(wrap){
     var steps=parseInt(wrap.getAttribute("data-steps"),10)||1;
-    if(!reduced) wrap.style.height=(steps*55+100)+"svh";
+    if(!reduced){var per=window.innerWidth<760?24:38;wrap.style.height=(steps*per+100)+"svh";}
     var items=wrap.querySelectorAll("[data-step]");
     var counter=wrap.querySelector("[data-counter]");
     var name=wrap.querySelector("[data-reel-name]"), meta=wrap.querySelector("[data-reel-meta]");
@@ -306,7 +306,7 @@
       var idx=Math.min(steps-1,Math.floor(current*steps));
       if(idx!==last){
         last=idx;
-        items.forEach(function(el,i){el.classList.toggle("active",i===idx);});
+        items.forEach(function(el,i){el.classList.toggle("active",i===idx);el.classList.toggle("near",Math.abs(i-idx)<=2&&i!==idx);});
         if(counter)counter.textContent=String(idx+1).padStart(2,"0")+" / "+String(steps).padStart(2,"0");
         if(name&&reels[idx]){name.textContent=reels[idx][0];if(meta)meta.textContent=reels[idx][1];}
       }

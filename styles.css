@@ -715,3 +715,84 @@ footer .wall{font-size:clamp(1.3rem,3vw,2.2rem)}
  .js .reveal{opacity:1;transform:none;filter:none;transition:none}
  html{scroll-behavior:auto}
 }
+
+/* ===== cosmos18 defect fixes: layering, fit, pinned stages ===== */
+.scene{isolation:isolate;overflow:hidden;padding-bottom:16vh}
+.scene>*{position:relative;z-index:2}
+.scene>.disc,.scene>.ghost,.scene>.orbit,.scene>.hero-wash{z-index:0}
+.scene::before{z-index:0}
+.disc{max-width:44vmin;max-height:44vmin;opacity:.5}
+.disc.orange,.disc.yellow,.disc.blue,.disc.aqua{width:44vmin;height:44vmin;right:-16vmin;top:6vh;left:auto;bottom:auto}
+.ghost{font-size:clamp(4.5rem,17vw,15rem);max-width:92vw;overflow:hidden;opacity:.5}
+.culture-ghost{font-size:clamp(3.2rem,13vw,11rem);right:2vw}
+.orbit{width:min(52vw,560px);height:min(52vw,560px);right:-20vw;opacity:.7}
+/* hero: no black oval, word always fits */
+.hero-wash{inset:0;filter:blur(34px) saturate(.85) brightness(.85);transform:scale(1.15);opacity:.55;
+ background:linear-gradient(180deg,rgba(4,20,20,.45),rgba(4,20,20,.18) 45%,rgba(4,20,20,.82)),
+ url("https://moinvahora.vercel.app/images/portrait.jpg") center 18%/cover no-repeat}
+.hero::after{background:radial-gradient(80% 70% at 50% 48%,transparent 55%,rgba(2,12,12,.45) 100%)}
+.hero-title{width:100%;max-width:100vw}
+.clipword{font-size:clamp(3.4rem,15.5vw,15rem);max-width:94vw;white-space:nowrap;overflow:visible;
+ background-image:linear-gradient(100deg,#c4ecee,#85ced1 45%,#4fa8ad),url("https://moinvahora.vercel.app/images/portrait.jpg");
+ background-blend-mode:screen;background-position:center,center 20%;background-size:cover,cover}
+.hero-ibuild{font-size:clamp(1.2rem,4.6vw,3.2rem)}
+/* stats one line, poster/portrait framing */
+.stats{flex-wrap:nowrap;gap:3vw}
+.stats>div{min-width:0}
+.stats strong{white-space:nowrap;font-size:clamp(1.7rem,4.6vw,4rem)}
+.stats span{display:block;line-height:1.35}
+.poster{aspect-ratio:3/4;object-position:center 18%;transform:none;max-height:72svh}
+.portrait{aspect-ratio:4/5;object-position:center 12%;transform:none;max-height:76svh}
+/* pinned stages: content always in frame */
+.pinwrap{width:100%}
+.pinsticky{top:0;min-height:100svh;max-height:100svh;justify-content:center;padding:9vh 0 13vh;overflow:hidden}
+.pinhead{margin-bottom:2.5vh}
+.credit{padding:.55vh 0 .55vh 1.6rem}
+.credit h3{font-size:clamp(1.15rem,2.6vw,2.2rem)}
+.credit p{font-size:.95rem}
+.reels-stage{align-items:center}
+.reel-disc{width:min(80vw,460px)!important;height:min(80vw,460px)!important;max-width:none;max-height:none;
+ top:50%;left:50%;right:auto;transform:translate(-50%,-54%);opacity:.45;z-index:0}
+.phone{position:relative;z-index:2;width:min(280px,68vw);max-height:66svh;margin:0 auto}
+.phone-screen{background:linear-gradient(200deg,rgba(4,20,20,.08),rgba(4,20,20,.88) 78%),
+ url("https://moinvahora.vercel.app/images/portrait.jpg") center 15%/cover no-repeat}
+.phone-screen strong{text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.reel-count{z-index:3;bottom:11vh;font-size:clamp(3rem,10vw,8rem)}
+/* work thumbnails / contact sheet visible tiles */
+.contact-sheet span{background:linear-gradient(150deg,rgba(133,206,209,.75),rgba(47,125,130,.55) 55%,rgba(4,20,20,.9));
+ color:#f2f7f5;text-shadow:0 1px 8px rgba(0,0,0,.7);min-height:64px}
+.folder .fan span{background:linear-gradient(160deg,#c4ecee,#85ced1 55%,#2f7d82)}
+/* finale video distinct, quote not cut, nav safe */
+footer{padding-bottom:20vh;overflow:hidden}
+.bh-video iframe{opacity:.95}
+.bh-shade{background:linear-gradient(180deg,transparent 0,rgba(4,20,20,.18) 340px,rgba(4,20,20,.42) 620px,rgba(4,20,20,.62) 100%),
+ linear-gradient(90deg,rgba(4,20,20,.55) 0%,rgba(4,20,20,.22) 52%,rgba(4,20,20,.05) 82%)}
+.finale-name{font-size:clamp(3.6rem,15vw,15rem);text-shadow:0 4px 34px rgba(0,0,0,.75)}
+.quote{max-width:18em}
+main .scene:last-child{padding-bottom:22vh}
+.wordmark{background:rgba(4,20,20,.45);padding:6px 10px;border-radius:999px;backdrop-filter:blur(8px)}
+@media(max-width:760px){
+ .scene{padding:11vh 6vw 17vh}
+ .disc{max-width:52vw;max-height:52vw;opacity:.38}
+ .disc.orange,.disc.yellow,.disc.blue,.disc.aqua{width:52vw;height:52vw;right:-24vw;top:4vh}
+ .ghost{font-size:clamp(3.6rem,19vw,7rem);right:2vw!important}
+ .culture-ghost{font-size:12.5vw}
+ h1{font-size:clamp(3rem,14vw,6rem)}
+ h2{font-size:clamp(2.2rem,10.5vw,4.5rem)}
+ .stats{gap:4vw}
+ .stats strong{font-size:clamp(1.35rem,7vw,2.4rem)}
+ .stats span{font-size:9px;letter-spacing:.14em}
+ .poster,.portrait{max-height:58svh;width:100%}
+ /* credits: show active window only, never blank */
+ .credit{display:none}
+ .credit.active,.credit.near{display:block}
+ .credit.active h3{font-size:2rem}
+ .credit p{display:block;margin:.25rem 0 0}
+ .pinsticky{padding:8vh 0 15vh}
+ .phone{width:min(240px,62vw)}
+ .reel-count{bottom:13vh;right:5vw;font-size:3.4rem}
+ .orbit{width:70vw;height:70vw;right:-34vw;opacity:.45}
+ .leader-rings{width:min(78vw,420px)}
+ .row h3{font-size:clamp(1.3rem,6.4vw,2rem)}
+ .pillnav{max-width:94vw}
+}
