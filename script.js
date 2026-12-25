@@ -105,7 +105,7 @@
       var key = f.getAttribute("data-folder");
       var label = f.querySelector("h3").textContent;
       applyFolder(key, label, true);
-      try { history.replaceState(null, "", key === "all" ? "work.html?v=cosmos21" : "work.html?v=cosmos21&c=" + key); } catch (e) {}
+      try { history.replaceState(null, "", key === "all" ? "work.html?v=cosmos23" : "work.html?v=cosmos23&c=" + key); } catch (e) {}
     });
   });
   if (folders.length) {
@@ -285,7 +285,7 @@
   waitYT();
 })();
 
-/* cosmos22 pinned scroll scrub: foolproof visible window, no mask, no track translate */
+/* cosmos23 pinned scroll scrub: foolproof visible window, no mask, no track translate */
 (function(){
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PORTRAIT="https://moinvahora.vercel.app/images/portrait.jpg";
@@ -316,7 +316,7 @@
       items.forEach(function(el){el.style.display="block";el.style.opacity="1";el.classList.add("active");});
       return;
     }
-    function sizeWrap(){var mob=window.innerWidth<760;var per=name?(mob?8:9.5):(mob?9:11.5);wrap.style.height=(steps*per+100)+"svh";}
+    function sizeWrap(){var mob=window.innerWidth<760;var per=name?(mob?6.5:8):(mob?7.5:9.5);wrap.style.height=(steps*per+72)+"svh";}
     var target=0,current=0,last=-1;
     function measure(){
       var r=wrap.getBoundingClientRect();
